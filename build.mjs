@@ -28,13 +28,14 @@ const page = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f7fb;--panel:#fff;--line:#d2e1ec;--text:#121d2b;--muted:#5a6c7d;--accent:#8ecdf2;--accent-ink:#0e1a29;--stripe:#16243a;--bad:#c8432e;color-scheme:light}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;display:grid;place-items:center;padding:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;display:grid;place-items:center;padding:16px}
 form{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--accent);border-image:none;background-image:repeating-linear-gradient(90deg,var(--accent) 0 12px,var(--stripe) 12px 14px);background-size:100% 8px;background-repeat:no-repeat;background-position:top;background-color:var(--panel);border-top-width:0;padding:36px 26px 28px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-h1{font-family:"Barlow Condensed",sans-serif;font-size:30px;margin:0;line-height:1;color:var(--stripe)}
+h1{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:32px;margin:0;line-height:1;color:var(--stripe)}
 p{margin:0;color:var(--muted);font-size:14px}
 input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
 input:focus-visible,button:focus-visible{outline:2px solid var(--stripe);outline-offset:2px}
