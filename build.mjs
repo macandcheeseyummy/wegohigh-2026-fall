@@ -5,7 +5,12 @@ import { webcrypto as crypto } from 'node:crypto';
 
 const password = process.argv[2] || process.env.PASSWORD;
 if (!password) { console.error('비밀번호를 주세요: node build.mjs "비밀번호"'); process.exit(1); }
-const html = readFileSync(new URL('./src/index.html', import.meta.url), 'utf8');
+let html = readFileSync(new URL('./src/index.html', import.meta.url), 'utf8');
+// 공유 저장소 토큰 주입: 환경변수 GH_DATA_TOKEN 또는 .env 의 GH_DATA_TOKEN=...
+let token = process.env.GH_DATA_TOKEN || '';
+try { const env = readFileSync(new URL('./.env', import.meta.url), 'utf8'); const m = env.match(/^GH_DATA_TOKEN=(.+)$/m); if (!token && m) token = m[1].trim(); } catch {}
+if (token) { html = html.replace("token: '__GH_TOKEN__'", `token: ${JSON.stringify(token)}`); console.log('공유 저장소 토큰 주입됨'); }
+else console.log('경고: GH_DATA_TOKEN 없음 → 공유 저장 비활성(브라우저 로컬 저장만 됨)');
 const title = (html.match(/<title>(.*?)<\/title>/) || [,'피드백 플레이어'])[1];
 
 const enc = new TextEncoder();
