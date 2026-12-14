@@ -3,3 +3,5 @@ src/
 .env
 .DS_Store
 raw/
+snapshots/
+.impeccable/
